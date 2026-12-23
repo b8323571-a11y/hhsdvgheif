@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.6);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dropdown {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+.dark .glass-dropdown {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+/* 3D Card Hover Perspective */
+.card-3d-wrap {
+  perspective: 1000px;
+}
+.card-3d {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-3d:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-blue-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* New Year Snowfall & Festive Garland Animations */
+@keyframes newyear-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 20px), 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
+  }
+}
+
+.newyear-snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(186, 230, 253, 0.45) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(186, 230, 253, 0.55);
+  animation-name: newyear-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes garland-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.garland-bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  display: inline-block;
+  animation: garland-twinkle 1.8s ease-in-out infinite;
+}
+
+/* Auram Market Admin — Dark Purple New Year Neumorphism */
+.admin-neu-card {
+  background: linear-gradient(145deg, #1a0d3f, #110829);
+  border: 1px solid rgba(168, 85, 247, 0.16);
+  box-shadow:
+    10px 10px 24px rgba(4, 1, 14, 0.85),
+    -6px -6px 18px rgba(46, 22, 102, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.admin-neu-card:hover {
+  border-color: rgba(168, 85, 247, 0.36);
+}
+
+.admin-neu-inset {
+  background: #0d0721;
+  border: 1px solid rgba(139, 44, 245, 0.18);
+  box-shadow:
+    inset 5px 5px 12px rgba(4, 1, 14, 0.9),
+    inset -4px -4px 10px rgba(44, 22, 96, 0.35);
+}
+
+.admin-neu-btn {
+  background: linear-gradient(145deg, #1d1044, #13092e);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  box-shadow:
+    5px 5px 12px rgba(4, 1, 14, 0.8),
+    -3px -3px 10px rgba(52, 24, 112, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: all 0.2s ease;
+}
+
+.admin-neu-btn:hover {
+  box-shadow:
+    6px 6px 14px rgba(4, 1, 14, 0.88),
+    -3px -3px 12px rgba(139, 44, 245, 0.35),
+    0 0 16px rgba(139, 44, 245, 0.28);
+  border-color: rgba(192, 132, 252, 0.45);
+}
+
+.admin-neu-btn:active {
+  box-shadow:
+    inset 4px 4px 10px rgba(4, 1, 14, 0.92),
+    inset -3px -3px 8px rgba(44, 22, 96, 0.4);
+  transform: scale(0.97);
+}
+
+@keyframes ornament-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.admin-ornament-swing {
+  transform-origin: top center;
+  animation: ornament-sway 4.2s ease-in-out infinite;
+}
